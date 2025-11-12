@@ -1,6 +1,12 @@
-<div class="row mx-3 py-2 align-items-center g-2">
+<div class="row mx-3 py-2 g-2 align-items-center">
+  <ng-container *ngIf="authService.currentUserValue">
   <a class="btn btn-warning" routerLink="/" routerLinkActive="active">Home</a>
   <a class="btn btn-warning" routerLink="/stock" routerLinkActive="active">Stock</a>
-  <a class="btn btn-warning" routerLink="/reactive" routerLinkActive="active">Reactive Forms</a>
+  <!--a class="btn btn-warning" routerLink="/reactive" routerLinkActive="active">Reactive Forms</a-->
   <a class="btn btn-warning" routerLink="/reactiveStock" routerLinkActive="active">Reactive Stock</a>
+  <a class="btn btn-warning" routerLink="/user" routerLinkActive="active" *ngIf="authService.isAdmin()">Usuarios</a>
+  <button class="btn btn-danger" (click)="authService.logout()">
+    Logout
+  </button>
+  </ng-container>
 </div>
