@@ -35,7 +35,7 @@ export class LoginComponent {
       this.loginForm.get('password')?.value
     ).subscribe({
       next: () => {
-        // Force a page reload to update the navigation
+        // Force a page reload to update the navigation.
         window.location.href = '/reactiveStock';
       },
       error: (error) => {
